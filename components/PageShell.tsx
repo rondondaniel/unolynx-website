@@ -3,12 +3,15 @@ import heroWave from '@/public/images/hero-wave.jpg';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 
+import type { Language } from '@/lib/i18n';
+
 interface PageShellProps {
+  lang: Language;
   variant?: 'hero-wave' | 'ambient-glow';
   children: React.ReactNode;
 }
 
-export function PageShell({ variant = 'ambient-glow', children }: PageShellProps) {
+export function PageShell({ lang, variant = 'ambient-glow', children }: PageShellProps) {
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-hidden bg-surface text-on-surface">
       {variant === 'hero-wave' ? (
@@ -37,11 +40,11 @@ export function PageShell({ variant = 'ambient-glow', children }: PageShellProps
         />
       )}
 
-      <Header />
+      <Header lang={lang} />
 
       {children}
 
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 }

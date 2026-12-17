@@ -1,18 +1,20 @@
-'use client';
-
 import Link from 'next/link';
 import { ContactForm } from '@/components/ContactForm';
 import { ArrowLeftIcon, MailIcon, ShieldIcon } from '@/components/Icons';
-import { useLanguage } from '@/components/LanguageProvider';
+import { COPY, type Language } from '@/lib/i18n';
 
-export function ContactContent() {
-  const { t } = useLanguage();
+interface ContactContentProps {
+  lang: Language;
+}
+
+export function ContactContent({ lang }: ContactContentProps) {
+  const t = COPY[lang];
 
   return (
     <main className="relative z-10 flex-1 max-w-4xl mx-auto w-full px-gutter-md md:px-page-margin py-section-sm md:py-section-md flex flex-col gap-section-sm">
       <section className="animate-surface-enter flex flex-col items-start gap-gutter-md">
         <Link
-          href="/"
+          href={`/${lang}`}
           className="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-cyan rounded-sm px-0.5"
         >
           <ArrowLeftIcon className="w-4 h-4 shrink-0" />
@@ -35,7 +37,7 @@ export function ContactContent() {
       {/* Two-column: Contact Form + Direct Channels */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
         <article className="md:col-span-2 bg-surface-container-low/90 border border-outline rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
-          <ContactForm />
+          <ContactForm lang={lang} />
         </article>
 
         <div className="flex flex-col gap-gutter-md">
