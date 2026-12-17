@@ -1,21 +1,20 @@
-'use client';
-
 import {
   CheckCircleIcon,
   CopyIcon,
   MessageSquareIcon,
   ShieldCheckIcon,
 } from '@/components/Icons';
-import { useLanguage } from '@/components/LanguageProvider';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { PromptCopyCard } from '@/components/PromptCopyCard';
+import { COPY, type Language } from '@/lib/i18n';
 
 interface LandingContentProps {
+  lang: Language;
   logos: React.ReactNode;
 }
 
-export function LandingContent({ logos }: LandingContentProps) {
-  const { t } = useLanguage();
+export function LandingContent({ lang, logos }: LandingContentProps) {
+  const t = COPY[lang];
 
   const steps = [
     {
@@ -54,7 +53,7 @@ export function LandingContent({ logos }: LandingContentProps) {
           {t.hero_subtitle}
         </p>
 
-        <PromptCopyCard variant="hero" />
+        <PromptCopyCard lang={lang} variant="hero" />
       </section>
 
       {/* Logo Bar ("Tested & verified on") */}
@@ -124,7 +123,7 @@ export function LandingContent({ logos }: LandingContentProps) {
             </p>
           </header>
 
-          <NewsletterForm />
+          <NewsletterForm lang={lang} />
         </article>
       </section>
     </main>

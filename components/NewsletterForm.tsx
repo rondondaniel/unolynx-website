@@ -1,11 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { useLanguage } from '@/components/LanguageProvider';
+import { COPY, type Language } from '@/lib/i18n';
 import { isValidEmail, MAX_EMAIL_LENGTH } from '@/lib/validation';
 
-export function NewsletterForm() {
-  const { t } = useLanguage();
+interface NewsletterFormProps {
+  lang: Language;
+}
+
+export function NewsletterForm({ lang }: NewsletterFormProps) {
+  const t = COPY[lang];
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 

@@ -1,12 +1,14 @@
-'use client';
-
 import Link from 'next/link';
 import { ArrowLeftIcon } from '@/components/Icons';
-import { useLanguage } from '@/components/LanguageProvider';
 import { PromptCopyCard } from '@/components/PromptCopyCard';
+import { COPY, type Language } from '@/lib/i18n';
 
-export function DocsContent() {
-  const { t } = useLanguage();
+interface DocsContentProps {
+  lang: Language;
+}
+
+export function DocsContent({ lang }: DocsContentProps) {
+  const t = COPY[lang];
 
   const assistants = [
     { id: 'assistant-claude', name: 'Claude', desc: t.claude_desc },
@@ -24,7 +26,7 @@ export function DocsContent() {
     <main className="relative z-10 flex-1 max-w-4xl mx-auto w-full px-gutter-md md:px-page-margin py-section-sm md:py-section-md flex flex-col gap-section-sm">
       <section className="animate-surface-enter flex flex-col items-start gap-gutter-md">
         <Link
-          href="/"
+          href={`/${lang}`}
           className="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-cyan rounded-sm px-0.5"
         >
           <ArrowLeftIcon className="w-4 h-4 shrink-0" />
@@ -47,7 +49,7 @@ export function DocsContent() {
       {/* Section 1: Endpoint & Prompt */}
       <section className="flex flex-col gap-gutter-md">
         <h2 className="font-headline text-headline-md text-on-surface">{t.sec1_title}</h2>
-        <PromptCopyCard variant="docs" />
+        <PromptCopyCard lang={lang} variant="docs" />
       </section>
 
       {/* Section 2: Supported Assistants */}

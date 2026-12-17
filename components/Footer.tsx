@@ -2,17 +2,21 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useLanguage } from '@/components/LanguageProvider';
 import { LanguageToggle } from '@/components/LanguageToggle';
+import { COPY, type Language } from '@/lib/i18n';
 
-export function Footer() {
+interface FooterProps {
+  lang: Language;
+}
+
+export function Footer({ lang }: FooterProps) {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const t = COPY[lang];
 
   const footerLinks = [
-    { href: '/docs', label: t.footer_docs },
-    { href: '/privacy', label: t.footer_privacy },
-    { href: '/contact', label: t.footer_contact },
+    { href: `/${lang}/docs`, label: t.footer_docs },
+    { href: `/${lang}/privacy`, label: t.footer_privacy },
+    { href: `/${lang}/contact`, label: t.footer_contact },
   ];
 
   return (
@@ -43,7 +47,7 @@ export function Footer() {
         </p>
 
         <div className="justify-self-end sm:order-3">
-          <LanguageToggle compact ariaLabel="Footer language toggle" />
+          <LanguageToggle lang={lang} compact ariaLabel={t.footer_lang_toggle_aria} />
         </div>
       </div>
     </footer>

@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CheckIcon, CopyIcon, LinkIcon, TerminalIcon } from '@/components/Icons';
-import { useLanguage } from '@/components/LanguageProvider';
-import { MCP_ENDPOINT, MCP_PROMPT_TEXT } from '@/lib/i18n';
+import { COPY, MCP_ENDPOINT, type Language } from '@/lib/i18n';
 
 interface PromptCopyCardProps {
+  lang: Language;
   variant?: 'hero' | 'docs';
 }
 
-export function PromptCopyCard({ variant = 'hero' }: PromptCopyCardProps) {
-  const { t } = useLanguage();
+export function PromptCopyCard({ lang, variant = 'hero' }: PromptCopyCardProps) {
+  const t = COPY[lang];
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -23,10 +23,10 @@ export function PromptCopyCard({ variant = 'hero' }: PromptCopyCardProps) {
   const handleCopy = async () => {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(MCP_PROMPT_TEXT);
+        await navigator.clipboard.writeText(t.mcp_prompt);
       } else {
         const textarea = document.createElement('textarea');
-        textarea.value = MCP_PROMPT_TEXT;
+        textarea.value = t.mcp_prompt;
         textarea.setAttribute('readonly', '');
         textarea.style.position = 'absolute';
         textarea.style.left = '-9999px';
@@ -71,7 +71,7 @@ export function PromptCopyCard({ variant = 'hero' }: PromptCopyCardProps) {
             </button>
           </div>
           <p className="font-mono text-mono-md text-on-surface leading-relaxed select-all break-words">
-            {MCP_PROMPT_TEXT}
+            {t.mcp_prompt}
           </p>
           <span className="sr-only" role="status" aria-live="polite">
             {copied ? t.hero_copied : ''}
@@ -106,7 +106,7 @@ export function PromptCopyCard({ variant = 'hero' }: PromptCopyCardProps) {
         </div>
 
         <p className="font-mono text-mono-md text-on-surface text-left w-full leading-relaxed select-all break-words">
-          {MCP_PROMPT_TEXT}
+          {t.mcp_prompt}
         </p>
 
         <button

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useLanguage } from '@/components/LanguageProvider';
+import { COPY, type Language } from '@/lib/i18n';
 import {
   isValidEmail,
   MAX_EMAIL_LENGTH,
@@ -9,8 +9,12 @@ import {
   MAX_NAME_LENGTH,
 } from '@/lib/validation';
 
-export function ContactForm() {
-  const { t } = useLanguage();
+interface ContactFormProps {
+  lang: Language;
+}
+
+export function ContactForm({ lang }: ContactFormProps) {
+  const t = COPY[lang];
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');

@@ -1,12 +1,29 @@
-export type Language = 'en' | 'fr';
+import type { Language } from '@/lib/locales';
+
+export type { Language };
 
 export const MCP_ENDPOINT = 'https://mcp.unolynx.com/mcp';
 
-export const MCP_PROMPT_TEXT =
-  'Install the Unolynx MCP server using the endpoint https://mcp.unolynx.com/mcp and guide me through signing in.';
-
 export const COPY = {
   en: {
+    meta_home_title: 'Unolynx — One-Prompt MCP Setup',
+    meta_title_template: '%s — Unolynx MCP',
+    meta_home_description:
+      'One-prompt MCP setup for your AI assistant. Connect the Unolynx MCP server and complete sign-in right inside the chat.',
+    meta_docs_title: 'Documentation',
+    meta_docs_description:
+      'Everything you need to connect Unolynx inside your AI assistant with a single prompt.',
+    meta_privacy_title: 'Privacy',
+    meta_privacy_description:
+      'Minimal data. Zero local footprint. Learn how Unolynx handles authentication and ephemeral MCP tool calls.',
+    meta_contact_title: 'Contact',
+    meta_contact_description:
+      'Questions about MCP setup, enterprise assistant rollouts, or security? Get in touch with Unolynx.',
+    nav_primary_aria: 'Primary navigation',
+    lang_toggle_aria: 'Language toggle',
+    footer_lang_toggle_aria: 'Footer language toggle',
+    mcp_prompt:
+      'Install the Unolynx MCP server using the endpoint https://mcp.unolynx.com/mcp and guide me through signing in.',
     nav_how: 'How it works',
     nav_assistants: 'Supported Assistants',
     back_home: 'Back to Unolynx',
@@ -101,8 +118,35 @@ export const COPY = {
     p3_title: '3. Your rights & deletion',
     p3_body:
       'You can revoke Unolynx access at any time directly inside your AI assistant chat or by emailing privacy@unolynx.com. Newsletter subscribers can unsubscribe in one click from any email.',
+
+    // 404
+    meta_not_found_title: '404 — Page Not Found',
+    meta_not_found_description:
+      'The page you are looking for does not exist or has been moved.',
+    not_found_eyebrow: 'ERROR 404',
+    not_found_title: 'Page not found',
+    not_found_subtitle:
+      "The page you're looking for doesn't exist or has been moved. Head back home or browse the MCP setup docs.",
   },
   fr: {
+    meta_home_title: 'Unolynx — Installation MCP en un prompt',
+    meta_title_template: '%s — Unolynx MCP',
+    meta_home_description:
+      "Installation MCP en un prompt pour votre assistant IA. Connectez le serveur MCP Unolynx et authentifiez-vous directement dans le chat.",
+    meta_docs_title: 'Documentation',
+    meta_docs_description:
+      "Tout ce qu'il vous faut pour connecter Unolynx dans votre assistant IA avec un seul prompt.",
+    meta_privacy_title: 'Confidentialité',
+    meta_privacy_description:
+      "Données minimales. Zéro trace locale. Découvrez comment Unolynx gère l'authentification et les appels MCP éphémères.",
+    meta_contact_title: 'Contact',
+    meta_contact_description:
+      "Des questions sur la configuration MCP, le déploiement en entreprise ou la sécurité ? Contactez l'équipe Unolynx.",
+    nav_primary_aria: 'Navigation principale',
+    lang_toggle_aria: 'Sélecteur de langue',
+    footer_lang_toggle_aria: 'Sélecteur de langue du pied de page',
+    mcp_prompt:
+      "Installe le serveur MCP Unolynx avec le point d'accès https://mcp.unolynx.com/mcp et guide-moi pour la connexion.",
     nav_how: 'Fonctionnement',
     nav_assistants: 'Assistants compatibles',
     back_home: 'Retour à Unolynx',
@@ -199,6 +243,15 @@ export const COPY = {
     p3_title: '3. Vos droits et suppression',
     p3_body:
       'Vous pouvez révoquer l’accès à tout moment depuis votre assistant IA ou en écrivant à privacy@unolynx.com. Désinscription de la newsletter en un clic.',
+
+    // 404
+    meta_not_found_title: '404 — Page introuvable',
+    meta_not_found_description:
+      "La page que vous recherchez n'existe pas ou a été déplacée.",
+    not_found_eyebrow: 'ERREUR 404',
+    not_found_title: 'Page introuvable',
+    not_found_subtitle:
+      "La page que vous cherchez n'existe pas ou a été déplacée. Retournez à l'accueil ou consultez la documentation MCP.",
   },
 } as const;
 

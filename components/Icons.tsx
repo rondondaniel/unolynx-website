@@ -2,20 +2,6 @@ interface IconProps {
   className?: string;
 }
 
-export function UnolynxMark({ className }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M7 7.5C7 5.567 8.567 4 10.5 4h3C15.433 4 17 5.567 17 7.5v5a5 5 0 0 1-10 0v-5Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <circle cx="12" cy="12.5" r="2" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function ArrowLeftIcon({ className }: IconProps) {
   return (
     <svg

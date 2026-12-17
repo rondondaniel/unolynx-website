@@ -1,10 +1,15 @@
 import Link from 'next/link';
+import type { Language } from '@/lib/i18n';
 
-export function AssistantLogos() {
+interface AssistantLogosProps {
+  lang: Language;
+}
+
+export function AssistantLogos({ lang }: AssistantLogosProps) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 items-center justify-items-center gap-gutter-md sm:gap-gutter-lg md:gap-gutter-xl w-full max-w-xs sm:max-w-none">
       <Link
-        href="/docs#assistant-claude"
+        href={`/${lang}/docs#assistant-claude`}
         className="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-cyan rounded-sm px-1 whitespace-nowrap"
       >
         <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -14,7 +19,7 @@ export function AssistantLogos() {
       </Link>
 
       <Link
-        href="/docs#assistant-chatgpt"
+        href={`/${lang}/docs#assistant-chatgpt`}
         className="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-cyan rounded-sm px-1 whitespace-nowrap"
       >
         <svg
@@ -32,7 +37,7 @@ export function AssistantLogos() {
       </Link>
 
       <Link
-        href="/docs#assistant-copilot"
+        href={`/${lang}/docs#assistant-copilot`}
         className="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-cyan rounded-sm px-1 whitespace-nowrap"
       >
         <svg
@@ -51,7 +56,7 @@ export function AssistantLogos() {
       </Link>
 
       <Link
-        href="/docs#assistant-gemini"
+        href={`/${lang}/docs#assistant-gemini`}
         className="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-on-surface transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-cyan rounded-sm px-1 whitespace-nowrap"
       >
         <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

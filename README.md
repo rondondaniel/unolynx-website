@@ -10,10 +10,12 @@ Marketing, documentation, privacy, and contact website for **Unolynx** — one-p
 
 ## Routes
 
-- `/` — Landing page (hero prompt copy card, supported assistants, 3-step setup, newsletter)
-- `/docs` — Documentation & assistant setup reference
-- `/privacy` — Privacy policy
-- `/contact` — Contact form & direct channels
+- `/[lang]` (`/en`, `/fr`) — Localized landing page (hero prompt copy card, supported assistants, 3-step setup, newsletter)
+- `/[lang]/docs` (`/en/docs`, `/fr/docs`) — Documentation & assistant setup reference
+- `/[lang]/privacy` (`/en/privacy`, `/fr/privacy`) — Privacy policy
+- `/[lang]/contact` (`/en/contact`, `/fr/contact`) — Contact form & direct channels
+- `/[lang]/404` (`/en/404`, `/fr/404`) — Custom localized 404 page (also rendered for unmatched routes via `app/[lang]/not-found.tsx`)
+- `/` — Redirects via `proxy.ts` using the `unolynx_lang` cookie or `Accept-Language` header
 - `/api/newsletter` — `POST` newsletter subscription endpoint
 - `/api/contact` — `POST` contact form endpoint
 
@@ -36,8 +38,10 @@ npm run build
 
 ## Project Structure
 
-- `app/` — App Router pages, layout, global styles, and API routes
-- `components/` — Server and Client UI components
-- `lib/` — Bilingual copy (`i18n.ts`) and shared input validation (`validation.ts`)
+- `app/[lang]/` — Localized App Router pages and root layout
+- `app/api/` — Newsletter and contact Route Handlers
+- `components/` — Server Components and interactive Client islands
+- `lib/` — Locale helpers (`locales.ts`), bilingual copy (`i18n.ts`), and shared input validation (`validation.ts`)
+- `proxy.ts` — Next.js 16 Proxy for `Accept-Language` / cookie locale negotiation
 - `public/images/` — Static hero wave asset
 - `screens/` & `uploads/` — Raw Stitch design exports
