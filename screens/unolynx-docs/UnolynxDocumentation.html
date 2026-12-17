@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — Unolynx MCP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="580ad7930a3f6825===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#0B1120',
+        'luminous-cyan': '#38BDF8',
+        'electric-violet': '#9333EA',
+        'crisp-white': '#FFFFFF',
+        'surface': '#0B1120',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#2A3040',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A5ABBF',
+        'outline': '#2A3040',
+        'outline-variant': '#414658',
+        'primary': '#38BDF8',
+        'on-primary': '#0B1120',
+        'secondary': '#9333EA',
+        'on-secondary': '#FFFFFF',
+        'accent-cyan-soft': '#7BD0FF',
+        'accent-cyan-container': '#00354A',
+        'accent-violet-soft': '#CA94FF',
+        'accent-violet-container': '#2C0051',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'eyebrow': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'eyebrow': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-luminous-cyan selection:text-midnight-navy">
+  <div class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Subtle Top Ambient Glow -->
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-80 opacity-20 blur-3xl bg-gradient-to-r from-luminous-cyan via-electric-violet to-luminous-cyan rounded-full"></div>
+
+    <!-- 1. Navigation Bar (Shell Parity) -->
+    <header class="relative z-10 w-full border-b border-outline/60 bg-surface/80 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../unolynx-landing/UnolynxLanding.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-cyan rounded-full pr-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-electric-violet bg-gradient-to-br from-luminous-cyan to-electric-violet text-crisp-white">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 7.5C7 5.567 8.567 4 10.5 4h3C15.433 4 17 5.567 17 7.5v5a5 5 0 0 1-10 0v-5Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              <circle cx="12" cy="12.5" r="2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Unolynx</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../unolynx-landing/UnolynxLanding.html#how-it-works" data-i18n="nav_how" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">How it works</a>
+          <a href="../unolynx-landing/UnolynxLanding.html#supported-assistants" data-i18n="nav_assistants" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">Supported Assistants</a>
+        </nav>
+
+        <div role="group" aria-label="Language toggle" class="inline-flex items-center rounded-full bg-surface-container-low border border-outline p-1">
+          <button type="button" data-lang-btn="en" aria-pressed="true" class="px-3 py-1 rounded-full font-label text-label-sm bg-surface-container text-on-surface transition-colors duration-state-change ease-state-change">EN</button>
+          <button type="button" data-lang-btn="fr" aria-pressed="false" class="px-3 py-1 rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">FR</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 max-w-4xl mx-auto w-full px-page-margin py-section-sm md:py-section-md flex flex-col gap-section-sm">
+
+      <!-- Back to Home + Header -->
+      <section class="flex flex-col items-start gap-gutter-md">
+        <a href="../unolynx-landing/UnolynxLanding.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+          <span data-i18n="back_home" data-design-text-token="label-sm">Back to Unolynx</span>
+        </a>
+
+        <p data-i18n="docs_eyebrow" data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-accent-cyan-soft">DOCUMENTATION</p>
+
+        <h1 data-i18n="docs_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+          Unolynx MCP Setup &amp; Reference
+        </h1>
+
+        <p data-i18n="docs_subtitle" data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty max-w-2xl">
+          Everything you need to connect Unolynx inside your AI assistant with a single prompt—no CLI, no JSON configs, and no external dashboard.
+        </p>
+      </section>
+
+      <!-- Section 1: Endpoint & Prompt -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-i18n="sec1_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          1. Endpoint &amp; One-Prompt Install
+        </h2>
+
+        <div class="p-px rounded-xl bg-gradient-to-r from-luminous-cyan via-electric-violet to-luminous-cyan">
+          <div class="bg-surface-container-low rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-luminous-cyan text-lg" aria-hidden="true">link</span>
+                <span class="font-mono text-mono-md text-accent-cyan-soft" data-design-text-token="mono-md">https://mcp.unolynx.com/mcp</span>
+              </div>
+              <button id="docs-copy-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-electric-violet bg-gradient-to-r from-luminous-cyan to-electric-violet text-crisp-white font-label text-label-sm transition-opacity duration-state-change hover:opacity-90">
+                <span id="docs-copy-icon" class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+                <span id="docs-copy-label" data-i18n="copy_prompt" data-design-text-token="label-sm">Copy prompt</span>
+              </button>
+            </div>
+            <p class="font-mono text-mono-md text-on-surface leading-relaxed select-all" data-design-text-token="mono-md">
+              Install the Unolynx MCP server using the endpoint https://mcp.unolynx.com/mcp and guide me through signing in.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Supported Assistants -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-i18n="sec2_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          2. Assistant Behavior
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low/80 border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Claude</h3>
+            <p data-i18n="claude_desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Detects the remote MCP endpoint automatically and opens an inline authorization prompt inside your conversation.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low/80 border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ChatGPT</h3>
+            <p data-i18n="chatgpt_desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Registers the Unolynx connector in your workspace and walks you through OAuth sign-in in one step.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low/80 border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Copilot</h3>
+            <p data-i18n="copilot_desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Adds the remote MCP server to your active session and prompts for account verification without leaving chat.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low/80 border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Gemini</h3>
+            <p data-i18n="gemini_desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Connects to the Unolynx endpoint over HTTPS and completes identity handoff directly in the assistant thread.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: In-Chat Sign-In & FAQ -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-i18n="sec3_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          3. In-Chat Sign-In &amp; FAQ
+        </h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low/80 border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 data-i18n="faq1_q" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Where are my credentials stored?</h3>
+            <p data-i18n="faq1_a" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Tokens stay scoped to your encrypted assistant session via standard MCP OAuth. Unolynx never writes local config files to your machine.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low/80 border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 data-i18n="faq2_q" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How do I sign out or switch accounts?</h3>
+            <p data-i18n="faq2_a" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Simply tell your assistant &#34;Sign out of Unolynx&#34; or paste the setup prompt again to re-authenticate with a different account.
+            </p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer (Shell Parity) -->
+    <footer class="relative z-10 w-full border-t border-outline/60 mt-gutter-lg">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          © 2026 Unolynx
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-lg">
+          <a href="#" aria-current="page" data-i18n="footer_docs" class="font-body text-body-sm text-on-surface font-semibold" data-design-text-token="body-sm">Documentation</a>
+          <a href="../unolynx-privacy/UnolynxPrivacy.html" data-i18n="footer_privacy" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Privacy</a>
+          <a href="../unolynx-contact/UnolynxContact.html" data-i18n="footer_contact" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Contact</a>
+
+          <div role="group" aria-label="Footer language toggle" class="inline-flex items-center rounded-full bg-surface-container-low border border-outline p-1">
+            <button type="button" data-lang-btn="en" aria-pressed="true" class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-surface-container text-on-surface transition-colors duration-state-change ease-state-change">EN</button>
+            <button type="button" data-lang-btn="fr" aria-pressed="false" class="px-2.5 py-0.5 rounded-full font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">FR</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const PROMPT_TEXT = "Install the Unolynx MCP server using the endpoint https://mcp.unolynx.com/mcp and guide me through signing in.";
+      const copyBtn = document.getElementById("docs-copy-btn");
+      const copyLabel = document.getElementById("docs-copy-label");
+      const copyIcon = document.getElementById("docs-copy-icon");
+      let currentLang = "en";
+      let copyTimeout = null;
+
+      const copyStrings = {
+        en: {
+          nav_how: "How it works",
+          nav_assistants: "Supported Assistants",
+          back_home: "Back to Unolynx",
+          docs_eyebrow: "DOCUMENTATION",
+          docs_title: "Unolynx MCP Setup & Reference",
+          docs_subtitle: "Everything you need to connect Unolynx inside your AI assistant with a single prompt—no CLI, no JSON configs, and no external dashboard.",
+          sec1_title: "1. Endpoint & One-Prompt Install",
+          copy_prompt: "Copy prompt",
+          copied: "Copied",
+          sec2_title: "2. Assistant Behavior",
+          claude_desc: "Detects the remote MCP endpoint automatically and opens an inline authorization prompt inside your conversation.",
+          chatgpt_desc: "Registers the Unolynx connector in your workspace and walks you through OAuth sign-in in one step.",
+          copilot_desc: "Adds the remote MCP server to your active session and prompts for account verification without leaving chat.",
+          gemini_desc: "Connects to the Unolynx endpoint over HTTPS and completes identity handoff directly in the assistant thread.",
+          sec3_title: "3. In-Chat Sign-In & FAQ",
+          faq1_q: "Where are my credentials stored?",
+          faq1_a: "Tokens stay scoped to your encrypted assistant session via standard MCP OAuth. Unolynx never writes local config files to your machine.",
+          faq2_q: "How do I sign out or switch accounts?",
+          faq2_a: "Simply tell your assistant \"Sign out of Unolynx\" or paste the setup prompt again to re-authenticate with a different account.",
+          footer_docs: "Documentation",
+          footer_privacy: "Privacy",
+          footer_contact: "Contact"
+        },
+        fr: {
+          nav_how: "Fonctionnement",
+          nav_assistants: "Assistants compatibles",
+          back_home: "Retour à Unolynx",
+          docs_eyebrow: "DOCUMENTATION",
+          docs_title: "Installation & Référence MCP Unolynx",
+          docs_subtitle: "Tout ce qu'il vous faut pour connecter Unolynx dans votre assistant IA avec un seul prompt—sans terminal, sans JSON et sans tableau de bord.",
+          sec1_title: "1. Point d'accès & Installation",
+          copy_prompt: "Copier le prompt",
+          copied: "Copié",
+          sec2_title: "2. Comportement par assistant",
+          claude_desc: "Détecte automatiquement le serveur MCP distant et ouvre une demande d'autorisation directement dans votre conversation.",
+          chatgpt_desc: "Enregistre le connecteur Unolynx dans votre espace et vous guide à travers la connexion OAuth en une étape.",
+          copilot_desc: "Ajoute le serveur MCP distant à votre session active et demande la vérification du compte sans quitter le chat.",
+          gemini_desc: "Se connecte au point d'accès Unolynx via HTTPS et finalise l'authentification directement dans le fil de discussion.",
+          sec3_title: "3. Connexion dans le chat & FAQ",
+          faq1_q: "Où sont stockés mes identifiants ?",
+          faq1_a: "Les jetons restent limités à votre session chiffrée via OAuth MCP standard. Unolynx n'écrit aucun fichier de configuration local.",
+          faq2_q: "Comment me déconnecter ou changer de compte ?",
+          faq2_a: "Dites simplement à votre assistant « Déconnecte-moi d'Unolynx » ou collez à nouveau le prompt d'installation.",
+          footer_docs: "Documentation",
+          footer_privacy: "Confidentialité",
+          footer_contact: "Contact"
+        }
+      };
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(PROMPT_TEXT).catch(function () {});
+          }
+          copyLabel.textContent = copyStrings[currentLang].copied;
+          copyIcon.textContent = "check";
+          if (copyTimeout) clearTimeout(copyTimeout);
+          copyTimeout = setTimeout(function () {
+            copyLabel.textContent = copyStrings[currentLang].copy_prompt;
+            copyIcon.textContent = "content_copy";
+          }, 2000);
+        });
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        const dict = copyStrings[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+          const isActive = btn.getAttribute("data-lang-btn") === lang;
+          btn.setAttribute("aria-pressed", String(isActive));
+          if (isActive) {
+            btn.classList.add("bg-surface-container", "text-on-surface");
+            btn.classList.remove("text-on-surface-variant");
+          } else {
+            btn.classList.remove("bg-surface-container", "text-on-surface");
+            btn.classList.add("text-on-surface-variant");
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLanguage(btn.getAttribute("data-lang-btn"));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
